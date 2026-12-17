@@ -19,79 +19,28 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 
 const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      '@type': 'WebSite',
-      '@id': `${canonicalURL}#website`,
-      url: canonicalURL,
-      name: SITE.name,
-      description,
-      inLanguage: 'en-US',
+      "@type": "WebSite",
+      "@id": SITE.url + "/#website",
+      url: SITE.url + "/",
+      name: SITE.domain,
+      description: description,
     },
     {
-      '@type': 'WebPage',
-      '@id': `${canonicalURL}#webpage`,
-      url: canonicalURL,
+      "@type": "WebPage",
+      "@id": new URL(Astro.url.pathname, SITE.url).href + "#webpage",
+      url: new URL(Astro.url.pathname, SITE.url).href,
       name: title,
-      description,
-      isPartOf: { '@id': `${canonicalURL}#website` },
-      datePublished: SITE.publishedDate,
-      dateModified: SITE.publishedDate,
-      inLanguage: 'en-US',
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: OG_IMAGE,
-      },
-    },
-    {
-      '@type': 'Product',
-      '@id': `${canonicalURL}#product`,
-      name: 'liecheatorsteal.com Premium Domain Name',
-      description:
-        'A memorable, category-defining .com domain capturing a powerful political narrative. Available for acquisition.',
-      url: canonicalURL,
-      image: OG_IMAGE,
-      category: 'Premium Domain Name',
-      brand: {
-        '@type': 'Brand',
-        name: SITE.name,
-      },
-      offers: {
-        '@type': 'Offer',
-        url: ACQUISITION_MAILTO,
-        availability: 'https://schema.org/InStock',
-        seller: {
-          '@type': 'Organization',
-          name: SITE.name,
-          email: SITE.email,
-        },
-      },
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${canonicalURL}#organization`,
-      name: SITE.name,
-      url: canonicalURL,
-      email: SITE.email,
-    },
-    {
-      '@type': 'Article',
-      '@id': `${canonicalURL}#article`,
-      headline: 'Democrats in Power: Lie, Cheat, or Steal',
-      description,
-      image: OG_IMAGE,
-      datePublished: SITE.publishedDate,
-      dateModified: SITE.publishedDate,
-      author: {
-        '@type': 'Organization',
-        name: SITE.name,
-      },
-      publisher: {
-        '@id': `${canonicalURL}#organization`,
-      },
-      mainEntityOfPage: {
-        '@id': `${canonicalURL}#webpage`,
+      description: description,
+      isPartOf: { "@id": SITE.url + "/#website" },
+      about: {
+        "@type": "Thing",
+        "@id": SITE.url + "/#domain",
+        name: SITE.domain,
+        description: description,
+        url: SITE.url + "/",
       },
     },
   ],
